@@ -229,3 +229,7 @@ func flip_sprite(left: String, right:String):
 			Player_Sprite.flip_h = false
 		elif Input.is_action_just_pressed(left):
 			Player_Sprite.flip_h = true
+
+
+func _on_node_3d_body_entered(body: Node3D) -> void:
+	pass # Replace with function body.

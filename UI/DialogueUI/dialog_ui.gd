@@ -17,9 +17,10 @@ func _ready() -> void:
 	nodes = [$".",$ColorRect,$BTNnode]
 	btns = [BTN0,BTN1,BTN2]
 	hide_nodes()
-	start_dialogue($".",dialogue,0,answers_arararar)
+	#start_dialogue($".",dialogue,0,answers_arararar)
 	
-	
+func start_at_dial(at: int):
+	start_dialogue($".",dialogue,at,answers_arararar)
 	
 func start_dialogue(body,dialogue_array,dialogue_number:int,answerGroup):
 	for btn in btns:
@@ -46,8 +47,13 @@ func start_dialogue(body,dialogue_array,dialogue_number:int,answerGroup):
 		for i in range(current_answers.answers.size()):
 			btns[i].visible = true
 			btns[i].text = current_answers.answers[i].text
-			btns[i].pressed.connect(func():
-				start_dialogue(body,dialogue_array,current_answers.answers[i].next_dialogue,answerGroup)
+			if !current_answers.answers[i].end_dialogue:
+				btns[i].pressed.connect(func():
+					start_dialogue(body,dialogue_array,current_answers.answers[i].next_dialogue,answerGroup)
+				)
+			else:
+				btns[i].pressed.connect(func():
+					hide_nodes()
 				)
 	elif current_dialogue.answer == false:
 		btns[0].visible = true

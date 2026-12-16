@@ -10,6 +10,11 @@
 [ext_resource type="PackedScene" uid="uid://b1mgc8clsqihw" path="res://WeatherNodes/rain_node.tscn" id="8_4eb2h"]
 [ext_resource type="PackedScene" uid="uid://gtoujpq10asq" path="res://mainCharacter/popMenu/mode_menu.tscn" id="9_3ywo4"]
 [ext_resource type="PackedScene" uid="uid://8ae5vsbtlh46" path="res://enemy/Bird/big_bird_enemy.tscn" id="10_j5p5i"]
+[ext_resource type="Script" uid="uid://c0sg70n8fqjju" path="res://dialogue_zone.gd" id="11_113ax"]
+[ext_resource type="PackedScene" uid="uid://ckxed0pdq45av" path="res://UI/DialogueUI/dialog_ui.tscn" id="12_nm03g"]
+[ext_resource type="Script" uid="uid://vypvaiku0q4t" path="res://UI/DialogueUI/Add_Dialogue.gd" id="13_7tfkh"]
+[ext_resource type="Script" uid="uid://utsa7d0dawgv" path="res://UI/DialogueUI/Answer_group.gd" id="14_434xj"]
+[ext_resource type="Script" uid="uid://dq5roj3uy7wd0" path="res://UI/DialogueUI/Dialogue_Answers.gd" id="15_6v3km"]
 
 [sub_resource type="Environment" id="Environment_i1acx"]
 background_mode = 1
@@ -29,6 +34,58 @@ size = Vector3(43.469284, 23.803368, 0.22570801)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_21o2a"]
 size = Vector3(43.52043, 23.774704, 0.22570801)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w63q2"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mbwms"]
+material = SubResource("StandardMaterial3D_w63q2")
+size = Vector3(1, 1.7807617, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onh1n"]
+size = Vector3(1, 1.7792969, 1)
+
+[sub_resource type="Resource" id="Resource_v4wyh"]
+script = ExtResource("13_7tfkh")
+text = "Welcome"
+answer = true
+metadata/_custom_type_script = "uid://vypvaiku0q4t"
+
+[sub_resource type="Resource" id="Resource_mwyyx"]
+script = ExtResource("13_7tfkh")
+text = "AHhhhh................. What do you think about weather?"
+answer = true
+answer_number = 1
+metadata/_custom_type_script = "uid://vypvaiku0q4t"
+
+[sub_resource type="Resource" id="Resource_1c0h0"]
+script = ExtResource("15_6v3km")
+text = "Hi"
+next_dialogue = 1
+metadata/_custom_type_script = "uid://dq5roj3uy7wd0"
+
+[sub_resource type="Resource" id="Resource_jj1aj"]
+script = ExtResource("14_434xj")
+answers = Array[ExtResource("15_6v3km")]([SubResource("Resource_1c0h0")])
+metadata/_custom_type_script = "uid://utsa7d0dawgv"
+
+[sub_resource type="Resource" id="Resource_vq6pk"]
+script = ExtResource("15_6v3km")
+text = "Yyyyyyyyy.. bye"
+end_dialogue = true
+metadata/_custom_type_script = "uid://dq5roj3uy7wd0"
+
+[sub_resource type="Resource" id="Resource_8d4ot"]
+script = ExtResource("15_6v3km")
+text = "Yes i think is good "
+next_dialogue = 2
+end_dialogue = true
+metadata/_custom_type_script = "uid://dq5roj3uy7wd0"
+
+[sub_resource type="Resource" id="Resource_h66r8"]
+script = ExtResource("14_434xj")
+answers = Array[ExtResource("15_6v3km")]([SubResource("Resource_vq6pk"), SubResource("Resource_8d4ot")])
+metadata/_custom_type_script = "uid://utsa7d0dawgv"
 
 [node name="WorldNode" type="Node3D" unique_id=867699630]
 
@@ -116,3 +173,24 @@ player = NodePath("../MainCharacter")
 
 [node name="BigBirdEnemy" parent="." unique_id=1789893852 instance=ExtResource("10_j5p5i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.777004, 28.62274, 0)
+
+[node name="Node3D" type="Area3D" parent="." unique_id=1794672641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.141161, 0, 0)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("11_113ax")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1433449934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.203362, -0.73817766)
+mesh = SubResource("BoxMesh_mbwms")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D" unique_id=1211937295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2109077, -0.1886923)
+shape = SubResource("BoxShape3D_onh1n")
+
+[node name="DialogUI" parent="Node3D" unique_id=647319310 instance=ExtResource("12_nm03g")]
+dialogue = Array[ExtResource("13_7tfkh")]([SubResource("Resource_v4wyh"), SubResource("Resource_mwyyx")])
+answers_arararar = Array[ExtResource("14_434xj")]([SubResource("Resource_jj1aj"), SubResource("Resource_h66r8")])
+
+[connection signal="body_entered" from="Node3D" to="Node3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Node3D" to="Node3D" method="_on_body_exited"]

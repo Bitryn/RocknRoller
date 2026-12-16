@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://2bcg14vhse6a" path="res://mainCharacter/repairProgress/repair_progress.tscn" id="3_vedcc"]
 [ext_resource type="PackedScene" uid="uid://ckxed0pdq45av" path="res://UI/DialogueUI/dialog_ui.tscn" id="4_b3bh6"]
 [ext_resource type="Script" uid="uid://vypvaiku0q4t" path="res://UI/DialogueUI/Add_Dialogue.gd" id="5_owqkl"]
+[ext_resource type="Script" uid="uid://utsa7d0dawgv" path="res://UI/DialogueUI/Answer_group.gd" id="6_7w8rc"]
+[ext_resource type="Script" uid="uid://dq5roj3uy7wd0" path="res://UI/DialogueUI/Dialogue_Answers.gd" id="7_wwgpn"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i1acx"]
 radius = 0.4
@@ -35,17 +37,33 @@ animations = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_mbwms"]
 size = Vector3(1.2275391, 2.4249268, 1.9755859)
 
-[sub_resource type="Resource" id="Resource_mbwms"]
+[sub_resource type="Resource" id="Resource_7w8rc"]
 script = ExtResource("5_owqkl")
-text = "asdasdasd teak askdaks askdak skaksa jest ajksi tekst co ma sie wyswietlac tylko coraz szybciej z kazdym kliknieciem to dziala czemuOó"
+text = "jest jakis tekst"
 next_dialogue = 1
 metadata/_custom_type_script = "uid://vypvaiku0q4t"
 
-[sub_resource type="Resource" id="Resource_w63q2"]
+[sub_resource type="Resource" id="Resource_wwgpn"]
 script = ExtResource("5_owqkl")
-text = "po prostu koljena opcja gdzie odpoweidzi cie cofaja do pierwszej czy cos takiego"
+text = "itp itd taktaktak"
 answer = true
 metadata/_custom_type_script = "uid://vypvaiku0q4t"
+
+[sub_resource type="Resource" id="Resource_nsqhx"]
+script = ExtResource("7_wwgpn")
+text = "000000"
+metadata/_custom_type_script = "uid://dq5roj3uy7wd0"
+
+[sub_resource type="Resource" id="Resource_gly12"]
+script = ExtResource("7_wwgpn")
+text = "11111111"
+end_dialogue = true
+metadata/_custom_type_script = "uid://dq5roj3uy7wd0"
+
+[sub_resource type="Resource" id="Resource_qymo7"]
+script = ExtResource("6_7w8rc")
+answers = Array[ExtResource("7_wwgpn")]([SubResource("Resource_nsqhx"), SubResource("Resource_gly12")])
+metadata/_custom_type_script = "uid://utsa7d0dawgv"
 
 [node name="MainCharacter" type="CharacterBody3D" unique_id=892675896 node_paths=PackedStringArray("Player_Sprite")]
 collision_layer = 2
@@ -87,7 +105,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 visible = false
 
 [node name="DialogUI" parent="." unique_id=647319310 instance=ExtResource("4_b3bh6")]
-dialogue = Array[ExtResource("5_owqkl")]([SubResource("Resource_mbwms"), SubResource("Resource_w63q2")])
+dialogue = Array[ExtResource("5_owqkl")]([SubResource("Resource_7w8rc"), SubResource("Resource_wwgpn")])
+answers_arararar = Array[ExtResource("6_7w8rc")]([SubResource("Resource_qymo7")])
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
